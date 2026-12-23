@@ -28,7 +28,7 @@ test.describe('认证与项目主流程', () => {
     // retained. A full document navigation would intentionally clear it and
     // turn this smoke test into a refresh-token test.
     await page.getByRole('button', { name: '项目管理子页签' }).click()
-    await expect(page.getByRole('heading', { name: '项目管理' })).toBeVisible()
+    await expect(page.locator('main').getByRole('heading', { level: 1, name: '项目列表', exact: true })).toBeVisible()
 
     const pages = [
       { target: page.locator('.pms-project-link').first(), heading: '项目流程' },

@@ -71,7 +71,7 @@ test('project rows reserve the current-node line when a project has no current n
 
   await expect(page).toHaveURL(/\/projects$/)
   await expect(page).toHaveTitle(/PMS/)
-  await expect(page.getByRole('heading', { name: '项目管理' })).toBeVisible()
+  await expect(page.locator('main').getByRole('heading', { level: 1, name: '项目列表', exact: true })).toBeVisible()
   await expect(page.locator('body')).not.toContainText(/Vite Error|Internal Server Error|Cannot read properties/)
   await expectCurrentNodeRowsAligned(page, join(tmpdir(), 'project-list-row-height-desktop.png'))
 
@@ -86,7 +86,7 @@ test('project row heights remain aligned on a narrow viewport with the table scr
   await mockProjectListApi(page)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/projects')
-  await expect(page.getByRole('heading', { name: '项目管理' })).toBeVisible()
+  await expect(page.locator('main').getByRole('heading', { level: 1, name: '项目列表', exact: true })).toBeVisible()
   await expectCurrentNodeRowsAligned(page, join(tmpdir(), 'project-list-row-height-mobile.png'))
 
   const widths = await page.evaluate(() => {

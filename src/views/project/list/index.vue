@@ -36,7 +36,7 @@ import { getWorkflowTemplateVersionOptions } from './workflow-template-options.m
 import { useUserStore } from '/@/store/user'
 
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const userStore = useUserStore()
 const canCreateProject = computed(() => userStore.can('project:create'))
 
@@ -338,7 +338,7 @@ onMounted(async () => {
   <div>
     <!-- 页头 -->
     <PmsPageHeader
-      :title="$t('route.projectList')"
+      :title="locale === 'zh-CN' ? '项目列表' : $t('route.projectList')"
       :description="pageDescription"
     >
       <template #actions>
